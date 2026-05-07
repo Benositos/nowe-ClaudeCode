@@ -1,0 +1,11 @@
+{
+  "name": "Krokomierz",
+  "short_name": "Kroki",
+  "description": "Licznik kroków z akcelerometrem",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": []
+}

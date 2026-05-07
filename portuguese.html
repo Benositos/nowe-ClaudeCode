@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Português — Nauka</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="light">
+
+<aside class="sidebar">
+  <a href="index.html" class="side-link" title="Zegar">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"></circle>
+      <polyline points="12 7 12 12 15 14"></polyline>
+    </svg>
+    <span>Zegar</span>
+  </a>
+  <a href="calendar.html" class="side-link" title="Kalendarz">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+      <line x1="3" y1="10" x2="21" y2="10"></line>
+      <line x1="8" y1="3" x2="8" y2="7"></line>
+      <line x1="16" y1="3" x2="16" y2="7"></line>
+    </svg>
+    <span>Kalendarz</span>
+  </a>
+  <a href="portuguese.html" class="side-link active" title="Português">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span>PT</span>
+  </a>
+</aside>
+
+<div class="page">
+  <header class="page-header">
+    <h1 class="page-title">Português</h1>
+    <p class="page-desc">Nauka języka portugalskiego</p>
+  </header>
+
+  <main class="app pt-app">
+
+    <nav class="pt-tabs">
+      <button class="pt-tab active" data-tab="translator">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+        Tłumacz
+      </button>
+      <button class="pt-tab" data-tab="dictionary">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Słownik
+      </button>
+      <button class="pt-tab" data-tab="slang">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Slang
+      </button>
+      <button class="pt-tab" data-tab="guide">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        Jak się uczyć
+      </button>
+    </nav>
+
+    <!-- ─── TŁUMACZ ──────────────────────────────────── -->
+    <div id="translator" class="pt-panel active">
+      <div class="pt-card">
+        <div class="trans-header">
+          <select id="trans-from" class="pt-select">
+            <option value="pt">🇵🇹 Português</option>
+            <option value="pl">🇵🇱 Polski</option>
+            <option value="en">🇬🇧 English</option>
+          </select>
+          <button id="trans-swap" class="trans-swap-btn" title="Zamień języki">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+          </button>
+          <select id="trans-to" class="pt-select">
+            <option value="pl">🇵🇱 Polski</option>
+            <option value="pt">🇵🇹 Português</option>
+            <option value="en">🇬🇧 English</option>
+          </select>
+        </div>
+        <div class="trans-body">
+          <textarea id="trans-input" class="pt-textarea" placeholder="Wpisz tekst do przetłumaczenia..." rows="6"></textarea>
+          <div class="trans-divider"></div>
+          <div class="trans-output-wrap">
+            <textarea id="trans-output" class="pt-textarea trans-output" placeholder="Tłumaczenie pojawi się tutaj..." rows="6" readonly></textarea>
+            <button id="trans-copy" class="trans-copy-btn" title="Kopiuj">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Kopiuj
+            </button>
+          </div>
+        </div>
+        <div class="trans-footer">
+          <span id="trans-status" class="trans-status"></span>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:11px;color:#bbb">Ctrl+Enter</span>
+            <button id="trans-btn" class="pt-btn pt-btn-primary">Przetłumacz</button>
+          </div>
+        </div>
+        <p class="trans-note">Tłumaczenia dostarcza MyMemory API · Może zawierać nieścisłości</p>
+      </div>
+
+      <div class="pt-card">
+        <h3 class="pt-card-title">Szybkie frazy — kliknij aby wstawić</h3>
+        <div class="quick-phrases">
+          <button class="phrase-btn" data-phrase="Jak się nazywasz?" data-from="pl" data-to="pt">Jak się nazywasz?</button>
+          <button class="phrase-btn" data-phrase="Gdzie jest toaleta?" data-from="pl" data-to="pt">Gdzie jest toaleta?</button>
+          <button class="phrase-btn" data-phrase="Ile to kosztuje?" data-from="pl" data-to="pt">Ile to kosztuje?</button>
+          <button class="phrase-btn" data-phrase="Nie mówię po portugalsku" data-from="pl" data-to="pt">Nie mówię po portugalsku</button>
+          <button class="phrase-btn" data-phrase="Czy mówisz po angielsku?" data-from="pl" data-to="pt">Czy mówisz po angielsku?</button>
+          <button class="phrase-btn" data-phrase="Dziękuję bardzo" data-from="pl" data-to="pt">Dziękuję bardzo</button>
+          <button class="phrase-btn" data-phrase="Proszę mówić wolniej" data-from="pl" data-to="pt">Proszę mówić wolniej</button>
+          <button class="phrase-btn" data-phrase="Potrzebuję pomocy" data-from="pl" data-to="pt">Potrzebuję pomocy</button>
+          <button class="phrase-btn" data-phrase="Gdzie jest dworzec?" data-from="pl" data-to="pt">Gdzie jest dworzec?</button>
+          <button class="phrase-btn" data-phrase="Chciałbym zarezerwować stolik" data-from="pl" data-to="pt">Chciałbym zarezerwować stolik</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SŁOWNIK ──────────────────────────────────── -->
+    <div id="dictionary" class="pt-panel">
+      <div class="pt-card">
+        <div class="dict-controls">
+          <div class="pt-search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input id="dict-search" class="pt-search" type="text" placeholder="Szukaj słowa po PT, EN lub PL...">
+          </div>
+          <div id="cat-filters" class="cat-filters">
+            <button class="cat-btn active" data-cat="all">Wszystkie</button>
+          </div>
+        </div>
+        <div class="dict-table-wrap">
+          <table class="dict-table">
+            <thead>
+              <tr>
+                <th>🇵🇹 Português</th>
+                <th>🇬🇧 English</th>
+                <th>🇵🇱 Polski</th>
+                <th>Kategoria</th>
+              </tr>
+            </thead>
+            <tbody id="dict-body"></tbody>
+          </table>
+          <p id="dict-empty" class="dict-empty" style="display:none">Brak wyników dla "<span id="dict-query"></span>"</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SLANG ──────────────────────────────────────── -->
+    <div id="slang" class="pt-panel">
+      <div class="pt-card">
+        <div class="slang-header">
+          <p class="slang-intro">Słownik slangu i kolokwializmów. Wiele wyrażeń różni się między <span class="badge-eu">europejskim PT 🇵🇹</span> a <span class="badge-br">brazylijskim PT 🇧🇷</span> — oznaczenia przy każdym słowie.</p>
+          <div class="pt-search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input id="slang-search" class="pt-search" type="text" placeholder="Szukaj slangu...">
+          </div>
+        </div>
+        <div id="slang-grid" class="slang-grid"></div>
+        <p id="slang-empty" class="dict-empty" style="display:none">Brak wyników</p>
+      </div>
+    </div>
+
+    <!-- ─── JAK SIĘ UCZYĆ ────────────────────────────── -->
+    <div id="guide" class="pt-panel">
+      <div class="guide-grid">
+
+        <div class="pt-card guide-tips">
+          <h3 class="pt-card-title">Jak nauczyć się najszybciej?</h3>
+
+          <div class="guide-step">
+            <div class="step-num">01</div>
+            <div class="step-body">
+              <h4>Zdecyduj: europejski czy brazylijski?</h4>
+              <p>Brazylijski (PT-BR) jest łatwiejszy na start — wolniejszy, wyraźniejszy, ogromna ilość materiałów. Europejski (PT-PT) jest bardziej skondensowany i szybszy. Oba są wzajemnie zrozumiałe w 85%.</p>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <div class="step-num">02</div>
+            <div class="step-body">
+              <h4>Language Transfer — zanim zaczniesz Duolingo</h4>
+              <p>Zacznij od darmowego kursu audio "Language Transfer: Complete Portuguese". Uczy gramatyki przez logikę, nie pamięć. 20 godzin, które robią realną różnicę. Dostępny na languagetransfer.org.</p>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <div class="step-num">03</div>
+            <div class="step-body">
+              <h4>Zbuduj 1000 słów z Anki</h4>
+              <p>Najczęściej używane 1000 słów wystarczą do rozumienia ok. 85% codziennych rozmów. Użyj Anki z gotowymi taliami (np. "Portuguese Top 1000"). Minimum 15 minut dziennie.</p>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <div class="step-num">04</div>
+            <div class="step-body">
+              <h4>Codziennie 20–30 minut słuchania</h4>
+              <p>Immersja to klucz. Easy Portuguese na YouTube to idealne miejsce — uliczne wywiady z napisami w PT i EN. Mózg przyzwyczaja się do rytmu i intonacji języka przez regularny kontakt.</p>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <div class="step-num">05</div>
+            <div class="step-body">
+              <h4>Mów od pierwszego miesiąca</h4>
+              <p>Nie czekaj aż będziesz "gotowy". Znajdź native speakera na italki lub Tandem już po 4 tygodniach. Błędy to nauka — im wcześniej zaczniesz mówić, tym szybciej postęp.</p>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <div class="step-num">06</div>
+            <div class="step-body">
+              <h4>Śledź postępy i wyznacz cel</h4>
+              <p>Wyznacz konkretny cel: A2 w 3 miesiące, B1 w pół roku. Codziennie 30 min + tydzień nowy temat gramatyczny + co 2 tygodnie lekcja z native speakerem. Konsekwencja bije intensywność.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-resources">
+          <div class="pt-card">
+            <h3 class="pt-card-title">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="5" width="14" height="14" rx="2"/></svg>
+              Kanały YouTube
+            </h3>
+            <div class="yt-list">
+
+              <a class="yt-card" href="https://www.youtube.com/@EasyPortuguese" target="_blank" rel="noopener">
+                <div class="yt-thumb" style="background:linear-gradient(135deg,#006400,#003d00)">
+                  <span style="font-size:22px">🌍</span>
+                </div>
+                <div class="yt-info">
+                  <div class="yt-name">Easy Portuguese</div>
+                  <div class="yt-desc">Uliczne wywiady z native speakerami, napisy PT + EN. Najlepsza immersja — dosłownie jak wyjazd do Brazylii.</div>
+                  <span class="yt-badge both">PT + BR</span>
+                </div>
+              </a>
+
+              <a class="yt-card" href="https://www.youtube.com/@SpeakingBrazilian" target="_blank" rel="noopener">
+                <div class="yt-thumb" style="background:linear-gradient(135deg,#002776,#001a54)">
+                  <span style="font-size:22px">🇧🇷</span>
+                </div>
+                <div class="yt-info">
+                  <div class="yt-name">Speaking Brazilian</div>
+                  <div class="yt-desc">Wymowa, slang, codzienne zwroty — bardzo przystępnie wyjaśnione. Idealne dla początkujących.</div>
+                  <span class="yt-badge br">Brazylijski</span>
+                </div>
+              </a>
+
+              <a class="yt-card" href="https://www.youtube.com/@PortuguesePod101" target="_blank" rel="noopener">
+                <div class="yt-thumb" style="background:linear-gradient(135deg,#8b0000,#5c0000)">
+                  <span style="font-size:22px">📚</span>
+                </div>
+                <div class="yt-info">
+                  <div class="yt-name">PortuguesePod101</div>
+                  <div class="yt-desc">Strukturowane lekcje dla każdego poziomu. Gramatyka, słownictwo, dialogi. Dobre jako uzupełnienie.</div>
+                  <span class="yt-badge br">Brazylijski</span>
+                </div>
+              </a>
+
+              <a class="yt-card" href="https://www.youtube.com/@PortuguesewithCarla" target="_blank" rel="noopener">
+                <div class="yt-thumb" style="background:linear-gradient(135deg,#003399,#001f66)">
+                  <span style="font-size:22px">🇵🇹</span>
+                </div>
+                <div class="yt-info">
+                  <div class="yt-name">Portuguese with Carla</div>
+                  <div class="yt-desc">Europejski PT z Lizbony. Przejrzyste lekcje, wymowa, kultura i realne dialogi.</div>
+                  <span class="yt-badge pt">Europejski</span>
+                </div>
+              </a>
+
+              <a class="yt-card" href="https://www.youtube.com/@Portuguesewithleo" target="_blank" rel="noopener">
+                <div class="yt-thumb" style="background:linear-gradient(135deg,#009c3b,#006626)">
+                  <span style="font-size:22px">🎙️</span>
+                </div>
+                <div class="yt-info">
+                  <div class="yt-name">Portuguese with Leo</div>
+                  <div class="yt-desc">Brazylijski PT — naturalne rozmowy, wyrażenia idiomatyczne i codzienne zwroty dla średniozaawansowanych.</div>
+                  <span class="yt-badge br">Brazylijski</span>
+                </div>
+              </a>
+
+            </div>
+            <p style="font-size:11px;color:#ccc;margin-top:12px;text-align:center">Linki prowadzą bezpośrednio do kanałów na YouTube</p>
+          </div>
+
+          <div class="pt-card">
+            <h3 class="pt-card-title">Inne zasoby</h3>
+            <div class="resource-list">
+              <div class="resource-item">
+                <div class="resource-icon" style="background:#fef3c7;color:#d97706;font-size:20px">🃏</div>
+                <div class="resource-body">
+                  <div class="resource-name">Anki</div>
+                  <div class="resource-desc">Fiszki z algorytmem SRS. Darmowe, najskuteczniejsze narzędzie do zapamiętywania słówek długoterminowo.</div>
+                </div>
+              </div>
+              <div class="resource-item">
+                <div class="resource-icon" style="background:#dcfce7;color:#16a34a;font-size:20px">🎧</div>
+                <div class="resource-body">
+                  <div class="resource-name">Language Transfer</div>
+                  <div class="resource-desc">Darmowy kurs audio (BR). Uczy przez logikę, nie zakuwanie. languagetransfer.org — zacznij tu.</div>
+                </div>
+              </div>
+              <div class="resource-item">
+                <div class="resource-icon" style="background:#f0fdf4;color:#58cc02;font-size:20px">🦉</div>
+                <div class="resource-body">
+                  <div class="resource-name">Duolingo</div>
+                  <div class="resource-desc">Dobry do budowania nawyku i wstępnego słownictwa. Używaj jako uzupełnienie, nie główne narzędzie.</div>
+                </div>
+              </div>
+              <div class="resource-item">
+                <div class="resource-icon" style="background:#eff6ff;color:#2563eb;font-size:20px">👥</div>
+                <div class="resource-body">
+                  <div class="resource-name">italki</div>
+                  <div class="resource-desc">Lekcje z native speakerami przez internet. Konwersacja z prawdziwą osobą przyspiesza postęp 3–4x.</div>
+                </div>
+              </div>
+              <div class="resource-item">
+                <div class="resource-icon" style="background:#faf5ff;color:#7c3aed;font-size:20px">📖</div>
+                <div class="resource-body">
+                  <div class="resource-name">Pimsleur</div>
+                  <div class="resource-desc">Kurs audio skupiony na mówieniu i wymowie. Idealny podczas chodzenia, jazdy czy gotowania.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="page-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>O mnie</h4>
+        <p>Imię Nazwisko</p>
+        <p>Stanowisko / Rola</p>
+        <p>Lokalizacja</p>
+      </div>
+      <div class="footer-col">
+        <h4>Kontakt</h4>
+        <p>email@example.com</p>
+        <p>+48 000 000 000</p>
+      </div>
+      <div class="footer-col">
+        <h4>Linki</h4>
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Portfolio</a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026</p>
+  </footer>
+</div>
+
+<script>
+// ── Tab switching ────────────────────────────────────────
+document.querySelectorAll('.pt-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.pt-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.pt-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+// ── Dictionary data ──────────────────────────────────────
+const dictionary = [
+  { pt: 'sim', en: 'yes', pl: 'tak', cat: 'Podstawowe' },
+  { pt: 'não', en: 'no', pl: 'nie', cat: 'Podstawowe' },
+  { pt: 'obrigado / obrigada', en: 'thank you', pl: 'dziękuję', cat: 'Podstawowe' },
+  { pt: 'por favor', en: 'please', pl: 'proszę', cat: 'Podstawowe' },
+  { pt: 'desculpe', en: 'excuse me / sorry', pl: 'przepraszam', cat: 'Podstawowe' },
+  { pt: 'ajuda', en: 'help', pl: 'pomoc', cat: 'Podstawowe' },
+  { pt: 'água', en: 'water', pl: 'woda', cat: 'Podstawowe' },
+  { pt: 'comida', en: 'food', pl: 'jedzenie', cat: 'Podstawowe' },
+  { pt: 'casa', en: 'house', pl: 'dom', cat: 'Podstawowe' },
+  { pt: 'carro', en: 'car', pl: 'samochód', cat: 'Podstawowe' },
+  { pt: 'dinheiro', en: 'money', pl: 'pieniądze', cat: 'Podstawowe' },
+  { pt: 'tempo', en: 'time / weather', pl: 'czas / pogoda', cat: 'Podstawowe' },
+  { pt: 'olá', en: 'hello', pl: 'cześć', cat: 'Powitania' },
+  { pt: 'bom dia', en: 'good morning', pl: 'dzień dobry (rano)', cat: 'Powitania' },
+  { pt: 'boa tarde', en: 'good afternoon', pl: 'dzień dobry (po południu)', cat: 'Powitania' },
+  { pt: 'boa noite', en: 'good evening / night', pl: 'dobry wieczór / dobranoc', cat: 'Powitania' },
+  { pt: 'tudo bem?', en: 'how are you?', pl: 'jak się masz?', cat: 'Powitania' },
+  { pt: 'tudo bem', en: 'everything is fine', pl: 'wszystko dobrze', cat: 'Powitania' },
+  { pt: 'tchau', en: 'bye', pl: 'pa / do widzenia', cat: 'Powitania' },
+  { pt: 'até logo', en: 'see you soon', pl: 'do zobaczenia', cat: 'Powitania' },
+  { pt: 'até amanhã', en: 'see you tomorrow', pl: 'do jutra', cat: 'Powitania' },
+  { pt: 'prazer', en: 'nice to meet you', pl: 'miło poznać', cat: 'Powitania' },
+  { pt: 'como se chama?', en: 'what is your name?', pl: 'jak się nazywasz?', cat: 'Powitania' },
+  { pt: 'um / uma', en: 'one', pl: 'jeden / jedna', cat: 'Liczby' },
+  { pt: 'dois / duas', en: 'two', pl: 'dwa / dwie', cat: 'Liczby' },
+  { pt: 'três', en: 'three', pl: 'trzy', cat: 'Liczby' },
+  { pt: 'quatro', en: 'four', pl: 'cztery', cat: 'Liczby' },
+  { pt: 'cinco', en: 'five', pl: 'pięć', cat: 'Liczby' },
+  { pt: 'seis', en: 'six', pl: 'sześć', cat: 'Liczby' },
+  { pt: 'sete', en: 'seven', pl: 'siedem', cat: 'Liczby' },
+  { pt: 'oito', en: 'eight', pl: 'osiem', cat: 'Liczby' },
+  { pt: 'nove', en: 'nine', pl: 'dziewięć', cat: 'Liczby' },
+  { pt: 'dez', en: 'ten', pl: 'dziesięć', cat: 'Liczby' },
+  { pt: 'onze', en: 'eleven', pl: 'jedenaście', cat: 'Liczby' },
+  { pt: 'vinte', en: 'twenty', pl: 'dwadzieścia', cat: 'Liczby' },
+  { pt: 'cinquenta', en: 'fifty', pl: 'pięćdziesiąt', cat: 'Liczby' },
+  { pt: 'cem', en: 'one hundred', pl: 'sto', cat: 'Liczby' },
+  { pt: 'mil', en: 'one thousand', pl: 'tysiąc', cat: 'Liczby' },
+  { pt: 'vermelho', en: 'red', pl: 'czerwony', cat: 'Kolory' },
+  { pt: 'azul', en: 'blue', pl: 'niebieski', cat: 'Kolory' },
+  { pt: 'verde', en: 'green', pl: 'zielony', cat: 'Kolory' },
+  { pt: 'amarelo', en: 'yellow', pl: 'żółty', cat: 'Kolory' },
+  { pt: 'branco', en: 'white', pl: 'biały', cat: 'Kolory' },
+  { pt: 'preto', en: 'black', pl: 'czarny', cat: 'Kolory' },
+  { pt: 'laranja', en: 'orange', pl: 'pomarańczowy', cat: 'Kolory' },
+  { pt: 'roxo', en: 'purple', pl: 'fioletowy', cat: 'Kolory' },
+  { pt: 'rosa', en: 'pink', pl: 'różowy', cat: 'Kolory' },
+  { pt: 'cinza', en: 'grey', pl: 'szary', cat: 'Kolory' },
+  { pt: 'pão', en: 'bread', pl: 'chleb', cat: 'Jedzenie' },
+  { pt: 'carne', en: 'meat', pl: 'mięso', cat: 'Jedzenie' },
+  { pt: 'frango', en: 'chicken', pl: 'kurczak', cat: 'Jedzenie' },
+  { pt: 'peixe', en: 'fish', pl: 'ryba', cat: 'Jedzenie' },
+  { pt: 'arroz', en: 'rice', pl: 'ryż', cat: 'Jedzenie' },
+  { pt: 'feijão', en: 'beans', pl: 'fasola', cat: 'Jedzenie' },
+  { pt: 'fruta', en: 'fruit', pl: 'owoc', cat: 'Jedzenie' },
+  { pt: 'legumes', en: 'vegetables', pl: 'warzywa', cat: 'Jedzenie' },
+  { pt: 'café', en: 'coffee', pl: 'kawa', cat: 'Jedzenie' },
+  { pt: 'leite', en: 'milk', pl: 'mleko', cat: 'Jedzenie' },
+  { pt: 'cerveja', en: 'beer', pl: 'piwo', cat: 'Jedzenie' },
+  { pt: 'vinho', en: 'wine', pl: 'wino', cat: 'Jedzenie' },
+  { pt: 'sobremesa', en: 'dessert', pl: 'deser', cat: 'Jedzenie' },
+  { pt: 'queijo', en: 'cheese', pl: 'ser', cat: 'Jedzenie' },
+  { pt: 'ovo', en: 'egg', pl: 'jajko', cat: 'Jedzenie' },
+  { pt: 'aeroporto', en: 'airport', pl: 'lotnisko', cat: 'Podróże' },
+  { pt: 'hotel', en: 'hotel', pl: 'hotel', cat: 'Podróże' },
+  { pt: 'bilhete', en: 'ticket', pl: 'bilet', cat: 'Podróże' },
+  { pt: 'passaporte', en: 'passport', pl: 'paszport', cat: 'Podróże' },
+  { pt: 'mala', en: 'suitcase', pl: 'walizka', cat: 'Podróże' },
+  { pt: 'autocarro', en: 'bus', pl: 'autobus', cat: 'Podróże' },
+  { pt: 'comboio', en: 'train', pl: 'pociąg', cat: 'Podróże' },
+  { pt: 'metro', en: 'subway', pl: 'metro', cat: 'Podróże' },
+  { pt: 'táxi', en: 'taxi', pl: 'taksówka', cat: 'Podróże' },
+  { pt: 'hospital', en: 'hospital', pl: 'szpital', cat: 'Podróże' },
+  { pt: 'farmácia', en: 'pharmacy', pl: 'apteka', cat: 'Podróże' },
+  { pt: 'restaurante', en: 'restaurant', pl: 'restauracja', cat: 'Podróże' },
+  { pt: 'praia', en: 'beach', pl: 'plaża', cat: 'Podróże' },
+  { pt: 'museu', en: 'museum', pl: 'muzeum', cat: 'Podróże' },
+  { pt: 'hoje', en: 'today', pl: 'dzisiaj', cat: 'Czas' },
+  { pt: 'amanhã', en: 'tomorrow', pl: 'jutro', cat: 'Czas' },
+  { pt: 'ontem', en: 'yesterday', pl: 'wczoraj', cat: 'Czas' },
+  { pt: 'agora', en: 'now', pl: 'teraz', cat: 'Czas' },
+  { pt: 'logo', en: 'soon', pl: 'wkrótce', cat: 'Czas' },
+  { pt: 'semana', en: 'week', pl: 'tydzień', cat: 'Czas' },
+  { pt: 'mês', en: 'month', pl: 'miesiąc', cat: 'Czas' },
+  { pt: 'ano', en: 'year', pl: 'rok', cat: 'Czas' },
+  { pt: 'manhã', en: 'morning', pl: 'rano', cat: 'Czas' },
+  { pt: 'tarde', en: 'afternoon', pl: 'popołudnie', cat: 'Czas' },
+  { pt: 'noite', en: 'evening / night', pl: 'wieczór / noc', cat: 'Czas' },
+  { pt: 'mãe', en: 'mother', pl: 'mama', cat: 'Rodzina' },
+  { pt: 'pai', en: 'father', pl: 'tata', cat: 'Rodzina' },
+  { pt: 'irmão', en: 'brother', pl: 'brat', cat: 'Rodzina' },
+  { pt: 'irmã', en: 'sister', pl: 'siostra', cat: 'Rodzina' },
+  { pt: 'filho', en: 'son', pl: 'syn', cat: 'Rodzina' },
+  { pt: 'filha', en: 'daughter', pl: 'córka', cat: 'Rodzina' },
+  { pt: 'avô', en: 'grandfather', pl: 'dziadek', cat: 'Rodzina' },
+  { pt: 'avó', en: 'grandmother', pl: 'babcia', cat: 'Rodzina' },
+  { pt: 'marido', en: 'husband', pl: 'mąż', cat: 'Rodzina' },
+  { pt: 'esposa', en: 'wife', pl: 'żona', cat: 'Rodzina' },
+  { pt: 'amigo / amiga', en: 'friend', pl: 'przyjaciel / przyjaciółka', cat: 'Rodzina' },
+  { pt: 'ser', en: 'to be (permanent)', pl: 'być (cecha stała)', cat: 'Czasowniki' },
+  { pt: 'estar', en: 'to be (temporary)', pl: 'być (stan tymczasowy)', cat: 'Czasowniki' },
+  { pt: 'ter', en: 'to have', pl: 'mieć', cat: 'Czasowniki' },
+  { pt: 'fazer', en: 'to do / make', pl: 'robić', cat: 'Czasowniki' },
+  { pt: 'ir', en: 'to go', pl: 'iść / jechać', cat: 'Czasowniki' },
+  { pt: 'vir', en: 'to come', pl: 'przychodzić', cat: 'Czasowniki' },
+  { pt: 'querer', en: 'to want', pl: 'chcieć', cat: 'Czasowniki' },
+  { pt: 'poder', en: 'to be able to', pl: 'móc', cat: 'Czasowniki' },
+  { pt: 'falar', en: 'to speak', pl: 'mówić', cat: 'Czasowniki' },
+  { pt: 'comer', en: 'to eat', pl: 'jeść', cat: 'Czasowniki' },
+  { pt: 'beber', en: 'to drink', pl: 'pić', cat: 'Czasowniki' },
+  { pt: 'dormir', en: 'to sleep', pl: 'spać', cat: 'Czasowniki' },
+  { pt: 'trabalhar', en: 'to work', pl: 'pracować', cat: 'Czasowniki' },
+  { pt: 'aprender', en: 'to learn', pl: 'uczyć się', cat: 'Czasowniki' },
+  { pt: 'comprar', en: 'to buy', pl: 'kupować', cat: 'Czasowniki' },
+  { pt: 'ver', en: 'to see', pl: 'widzieć', cat: 'Czasowniki' },
+  { pt: 'saber', en: 'to know (fact)', pl: 'wiedzieć', cat: 'Czasowniki' },
+  { pt: 'conhecer', en: 'to know (person)', pl: 'znać', cat: 'Czasowniki' },
+  { pt: 'gosta', en: 'to like', pl: 'lubić', cat: 'Czasowniki' },
+];
+
+// ── Slang data ───────────────────────────────────────────
+const slang = [
+  { pt: 'fixe', en: 'cool / great', pl: 'fajny / świetny', variant: 'eu' },
+  { pt: 'gajo / gaja', en: 'guy / girl', pl: 'gość / dziewczyna', variant: 'eu' },
+  { pt: 'bué', en: 'a lot / very', pl: 'bardzo / dużo', variant: 'eu' },
+  { pt: 'cenas', en: 'stuff / things', pl: 'rzeczy / sprawy', variant: 'eu' },
+  { pt: 'puto / puta', en: 'kid / young (careful in BR!)', pl: 'dzieciak / młody', variant: 'eu' },
+  { pt: 'porreiro', en: 'decent / great', pl: 'porządny / świetny', variant: 'eu' },
+  { pt: 'fixar', en: 'to stare / to fix', pl: 'gapić się / utrwalać', variant: 'eu' },
+  { pt: 'ralar', en: 'to bother / worry', pl: 'przejmować się', variant: 'eu' },
+  { pt: 'sossegado', en: 'chill / relaxed', pl: 'spokojny / zrelaksowany', variant: 'eu' },
+  { pt: 'deixa andar', en: "let it go / never mind", pl: 'daj spokój', variant: 'eu' },
+  { pt: 'cara', en: 'dude / man', pl: 'koleś / stary', variant: 'br' },
+  { pt: 'mano', en: 'bro / mate', pl: 'brachu / kolega', variant: 'br' },
+  { pt: 'legal', en: 'cool / nice', pl: 'fajne / ekstra', variant: 'br' },
+  { pt: 'massa', en: 'awesome / cool', pl: 'kozak / super', variant: 'br' },
+  { pt: 'nossa!', en: 'wow! / oh my!', pl: 'ojej! / wow!', variant: 'br' },
+  { pt: 'valeu', en: 'thanks / cheers', pl: 'dzięki / dzięki stary', variant: 'br' },
+  { pt: 'tá ligado?', en: 'you feel me? / you know?', pl: 'kumasz? / rozumiesz?', variant: 'br' },
+  { pt: 'trampo', en: 'work / job (slang)', pl: 'robota (potocznie)', variant: 'br' },
+  { pt: 'matar aula', en: 'to skip class', pl: 'wagarować', variant: 'br' },
+  { pt: 'dar um rolê', en: 'to go for a walk / hang out', pl: 'iść na spacer / pobyć z kimś', variant: 'br' },
+  { pt: 'saudade', en: 'longing / nostalgia', pl: 'tęsknota / nostalgia (brak odpowiednika)', variant: 'both' },
+  { pt: 'tá bom', en: 'ok / alright', pl: 'okej / dobrze', variant: 'both' },
+  { pt: 'tar', en: 'to be (short of estar)', pl: 'być — skrót od estar', variant: 'both' },
+  { pt: 'gatinho / gatinha', en: 'hottie / cutie', pl: 'ładna osoba / przystojny', variant: 'both' },
+  { pt: 'bacano', en: 'cool person', pl: 'fajny człowiek', variant: 'both' },
+  { pt: 'xingar', en: 'to swear / insult', pl: 'przeklinać / obrażać', variant: 'br' },
+  { pt: 'saudades de você', en: 'I miss you', pl: 'tęsknię za tobą', variant: 'br' },
+  { pt: 'que saudades!', en: "I've missed this so much!", pl: 'jak bardzo mi tego brakowało!', variant: 'both' },
+  { pt: 'deus me livre', en: 'God forbid / no way!', pl: 'broń Boże / w żadnym wypadku!', variant: 'both' },
+  { pt: 'com certeza', en: 'for sure / definitely', pl: 'na pewno / zdecydowanie', variant: 'both' },
+];
+
+// ── Dictionary init ──────────────────────────────────────
+const cats = [...new Set(dictionary.map(w => w.cat))];
+const catFilters = document.getElementById('cat-filters');
+
+cats.forEach(cat => {
+  const btn = document.createElement('button');
+  btn.className = 'cat-btn';
+  btn.dataset.cat = cat;
+  btn.textContent = cat;
+  catFilters.appendChild(btn);
+});
+
+let activeCat = 'all';
+let dictQuery = '';
+
+function renderDict() {
+  const tbody = document.getElementById('dict-body');
+  const empty = document.getElementById('dict-empty');
+  const q = dictQuery.toLowerCase();
+
+  const filtered = dictionary.filter(w => {
+    const catOk = activeCat === 'all' || w.cat === activeCat;
+    const textOk = !q || w.pt.toLowerCase().includes(q) || w.en.toLowerCase().includes(q) || w.pl.toLowerCase().includes(q);
+    return catOk && textOk;
+  });
+
+  tbody.innerHTML = filtered.map(w => `
+    <tr>
+      <td>${w.pt}</td>
+      <td>${w.en}</td>
+      <td>${w.pl}</td>
+      <td><span class="cat-tag">${w.cat}</span></td>
+    </tr>
+  `).join('');
+
+  empty.style.display = filtered.length === 0 ? 'block' : 'none';
+  document.getElementById('dict-query').textContent = q;
+}
+
+document.querySelectorAll('.cat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    renderDict();
+  });
+});
+
+document.getElementById('dict-search').addEventListener('input', e => {
+  dictQuery = e.target.value;
+  renderDict();
+});
+
+renderDict();
+
+// ── Slang render ─────────────────────────────────────────
+const variantLabel = { eu: '🇵🇹 Europejski', br: '🇧🇷 Brazylijski', both: '🌍 Ogólny' };
+const variantClass = { eu: 'eu', br: 'br', both: 'both' };
+
+function renderSlang(query = '') {
+  const grid = document.getElementById('slang-grid');
+  const empty = document.getElementById('slang-empty');
+  const q = query.toLowerCase();
+
+  const filtered = slang.filter(s =>
+    !q || s.pt.toLowerCase().includes(q) || s.en.toLowerCase().includes(q) || s.pl.toLowerCase().includes(q)
+  );
+
+  grid.innerHTML = filtered.map(s => `
+    <div class="slang-card">
+      <div class="slang-pt">${s.pt}</div>
+      <div class="slang-en">🇬🇧 ${s.en}</div>
+      <div class="slang-pl">🇵🇱 ${s.pl}</div>
+      <span class="slang-note ${variantClass[s.variant]}">${variantLabel[s.variant]}</span>
+    </div>
+  `).join('');
+
+  empty.style.display = filtered.length === 0 ? 'block' : 'none';
+}
+
+document.getElementById('slang-search').addEventListener('input', e => renderSlang(e.target.value));
+renderSlang();
+
+// ── Translator ───────────────────────────────────────────
+const transBtn    = document.getElementById('trans-btn');
+const transInput  = document.getElementById('trans-input');
+const transOutput = document.getElementById('trans-output');
+const transStatus = document.getElementById('trans-status');
+const transFrom   = document.getElementById('trans-from');
+const transTo     = document.getElementById('trans-to');
+
+document.getElementById('trans-swap').addEventListener('click', () => {
+  const f = transFrom.value, t = transTo.value;
+  transFrom.value = t;
+  transTo.value = f;
+  const tmp = transInput.value;
+  transInput.value = transOutput.value;
+  transOutput.value = tmp;
+});
+
+async function doTranslate() {
+  const text = transInput.value.trim();
+  if (!text) return;
+
+  transBtn.disabled = true;
+  transStatus.textContent = 'Tłumaczenie...';
+  transOutput.value = '';
+
+  try {
+    const res = await fetch(
+      `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${transFrom.value}|${transTo.value}`
+    );
+    const data = await res.json();
+
+    if (data.responseStatus === 200) {
+      transOutput.value = data.responseData.translatedText;
+      transStatus.textContent = '';
+    } else {
+      transStatus.textContent = 'Błąd API: ' + (data.responseDetails || 'nieznany');
+    }
+  } catch {
+    transStatus.textContent = 'Błąd połączenia z API.';
+  } finally {
+    transBtn.disabled = false;
+  }
+}
+
+transBtn.addEventListener('click', doTranslate);
+
+transInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) doTranslate();
+});
+
+document.getElementById('trans-copy').addEventListener('click', () => {
+  if (!transOutput.value) return;
+  navigator.clipboard.writeText(transOutput.value).then(() => {
+    const btn = document.getElementById('trans-copy');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✓ Skopiowano';
+    setTimeout(() => { btn.innerHTML = orig; }, 2000);
+  });
+});
+
+document.querySelectorAll('.phrase-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    transInput.value = btn.dataset.phrase;
+    transFrom.value = btn.dataset.from || 'pl';
+    transTo.value   = btn.dataset.to   || 'pt';
+    transOutput.value = '';
+  });
+});
+</script>
+</body>
+</html>
